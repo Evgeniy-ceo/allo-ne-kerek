@@ -8,9 +8,9 @@
 <style>
 :root{color-scheme:light dark;
 --g:#3fd45c;--g2:#1fae45;--gk:light-dark(#128a35,#5be078);--or:#ff5a1f;
---bg:light-dark(#fff,#0d0e0d);--soft:light-dark(#f2f3ef,#181a18);--soft2:light-dark(#e8eae4,#222522);
---ink:light-dark(#0e0f0e,#f4f5f2);--mute:light-dark(#5d625c,#a3a8a1);--line:light-dark(#dfe2db,#2c2f2c);
---blk:#0e0f0e;--ll:block;--ld:none;
+--bg:light-dark(#fff,#0d0e0d);--soft:light-dark(#f2f3ef,#1d201d);--soft2:light-dark(#e8eae4,#2b302b);
+--ink:light-dark(#0e0f0e,#f4f5f2);--mute:light-dark(#5d625c,#a9aea7);--line:light-dark(#dfe2db,#373c37);
+--blk:light-dark(#0e0f0e,#1d221e);--pop:light-dark(#fff,#161916);--ava:light-dark(#0e0f0e,#434b45);--ll:block;--ld:none;
 --r:28px;--rs:18px;--hd:'Montserrat',system-ui,'Segoe UI',Arial,sans-serif}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]){--ll:none;--ld:block}}
 :root[data-theme=light]{color-scheme:light;--ll:block;--ld:none}
@@ -1097,6 +1097,45 @@ html:has(.top :focus){scroll-padding-top:0}
 /* админка: откуда люди */
 .srcw{overflow-x:auto;padding:8px 20px}.srct{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.srct th,.srct td{padding:12px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}.srct tr:last-child>*{border-bottom:0}.srct th:first-child{text-align:left;padding-left:0;min-width:150px}.srct thead th{font-size:14px;font-weight:500;color:var(--mute)}.srct tbody th{font-weight:600}.srct tbody i{display:block;height:6px;margin-top:6px;border-radius:99px;background:var(--soft2);overflow:hidden}.srct tbody em{display:block;height:100%;min-width:3px;border-radius:99px;background:var(--g2)}
 .lnk{overflow-wrap:anywhere}
+
+/* предложение зарегистрироваться на телефоне: карточка над нижним меню */
+#askc{position:fixed;left:12px;bottom:16px;z-index:57;width:min(420px,calc(100% - 24px));padding:12px;border-radius:22px;background:light-dark(#fff,#232824);box-shadow:0 0 0 1px light-dark(#dfe2db,#3f4640),0 18px 44px -12px light-dark(rgba(14,15,14,.35),#000)}
+.ac-h{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding-left:4px}.ac-h>.ic{width:24px;height:24px;color:var(--gk)}.ac-h b{font:800 16px/1.2 var(--hd);text-wrap:balance}
+.ac-h button{width:44px;height:44px;margin:-4px -4px -4px 0;border:0;border-radius:50%;background:none;color:var(--mute);display:grid;place-items:center;cursor:pointer}.ac-h button .ic{width:20px;height:20px}
+.ac-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ac-b a{display:grid;align-content:center;gap:3px;min-height:56px;padding:9px 12px;border-radius:16px;text-align:center;text-decoration:none;background:var(--g);color:#06210d}.ac-b a+a{background:light-dark(#0e0f0e,#f4f5f2);color:light-dark(#fff,#0e0f0e)}
+.ac-b b{font-size:15px;font-weight:700;line-height:1.2}.ac-b small{font-size:12px;line-height:1.25;text-wrap:balance;opacity:.86}
+@media (max-width:760px){#askc{bottom:calc(68px + env(safe-area-inset-bottom,0px))}.hasbar #askc{bottom:calc(134px + env(safe-area-inset-bottom,0px))}}
+@media print{#askc{display:none}}
+@media (prefers-reduced-motion:no-preference){#askc{animation:acIn .32s cubic-bezier(.2,.8,.3,1) both}#askc.out{animation:acOut .18s ease-in both}}
+@keyframes acIn{from{opacity:0;transform:translateY(24px)}}@keyframes acOut{to{opacity:0;transform:translateY(16px)}}
+/* остальные окна на телефоне: высота не прыгает вместе с панелью браузера, страница под окном не едет */
+@media (max-width:760px){dialog{max-height:88svh;overscroll-behavior:contain}html:has(dialog[open]){overflow:hidden}dialog::backdrop{backdrop-filter:none;background:rgba(10,12,10,.66)}}
+/* ===== Тёмная тема: блоки, которые сливались с фоном. Первое значение - светлая тема, оно прежнее ===== */
+/* подвал отдельной плашкой */
+.foot{background:light-dark(#0e0f0e,#1a1f1b);box-shadow:0 -1px 0 light-dark(transparent,#373c37)}.foot .bt{border-color:light-dark(#2a2d2a,#3a403b)}
+.foot .tel,.foot .bt,.f-ask small{color:light-dark(#8e938c,#a3a8a1)}
+/* нижнее меню и закреплённая цена на телефоне */
+.mob,.mbar{background:var(--pop)!important}
+/* окна и чат приподняты над страницей, карточки внутри них светлее самих окон */
+dialog,#cw{--bg:light-dark(#fff,#171a17);--soft:light-dark(#f2f3ef,#252a26);--soft2:light-dark(#e8eae4,#333934);--line:light-dark(#dfe2db,#3d433e)}
+dialog{box-shadow:0 0 0 1px light-dark(transparent,#373c37),0 40px 80px -20px rgba(0,0,0,.5)}
+.toast:not(.bad){background:light-dark(#0e0f0e,#363d37);box-shadow:0 0 0 1px light-dark(transparent,#50584f),0 14px 34px -10px light-dark(transparent,#000)}
+#cb{background:light-dark(#0e0f0e,#2b302b)}#cb:hover{background:light-dark(#262a26,#373e38)}
+/* мелочи внутри чёрных блоков */
+.hh-q button{background:light-dark(rgba(40,43,40,.86),rgba(54,61,55,.92))}.hh-q button:hover{background:light-dark(#3a3e3a,#48504a)}
+.au-c a+a>.ic:first-child,.flow .k,.gf-g{background:light-dark(#0e0f0e,#3a413b)}
+.seg{background:light-dark(#1d1f1d,#121512)}.prog{background:light-dark(#2a2d2a,#3a413b)}
+.tender .fld input,.tender .fld select,.calc .fld input,.calc .fld select{border-color:light-dark(#2c2f2c,#434a44)}
+.gf-n,.gf-n i{border-color:light-dark(#353a35,#434a44)}.gf-n i{background:light-dark(#353a35,#434a44)}.trx:hover{background:light-dark(#232623,#333934)}
+/* тёмные фото не теряются на тёмной карточке */
+.pc .im img{outline:1px solid light-dark(transparent,rgba(255,255,255,.09));outline-offset:-1px}
+/* чёрный значок склада или бригады виден и на тёмной карточке */
+[style="background:#0e0f0e"]{background:var(--ava)!important}
+/* название города не рвётся по слогам в узком блоке цены */
+.pb .addr b{white-space:nowrap}
+/* логотип в админке: в тёмной теме белая надпись вместо чёрной */
+.ah .l{display:var(--ll)}.ah .d{display:var(--ld)}
+#gift .gf-g{background:#0e0f0e}
 </style></head><body>
 <header class="top">
  <div class="wrap top-in">
@@ -3674,9 +3713,18 @@ let askTap=0;['pointerdown','keydown'].forEach(e=>addEventListener(e,()=>askTap=
 const askOk=()=>{const r=here(),a=document.activeElement,c=$('#cw');return cur===r&&!acct()&&!isAuth(r)&&!/^(account|seller|cart|checkout)/.test(r)&&!document.hidden&&!$('dialog[open]')&&!(c&&!c.hidden)&&!a?.matches('input,textarea,select')&&Date.now()-askTap>1200};
 setInterval(()=>{if(acct()||isAuth(here())||document.hidden){if(acct())askN=0;return}if(Date.now()-askAt<DAY)return;askN++;if(askN<ASK_S||!askOk())return;
  askAt=Date.now();try{localStorage.setItem(ASK,askAt)}catch(_){}
+ if(isM()||innerHeight<560)return askCard();
  modal(`<div class="ask"><div class="gf-g" aria-hidden="true">${ic(preAny()?'gift':'user')}</div><h3 id="dlgT">${askT()}</h3><p class="mu">Нужен только номер телефона, пароль придумывать не надо.</p>${roles()}<p class="au-q">Уже есть аккаунт? <button class="lk" type="button" data-a="asklog">Войдите</button></p><button class="btn btn-o" type="button" data-a="close">Продолжить без регистрации</button></div>`)},1e3);
 $('#dlg').addEventListener('click',e=>{if(e.target.closest('.ask .au-c a')){RET=here();closeM()}});
 A.asklog=()=>{closeM();A.login()};
+/* на телефоне вместо окна небольшая карточка над нижним меню: страница под ней видна и листается, размер от панели браузера не зависит */
+function askCard(){askHide();const e=document.createElement('div'),b=(k,h,t)=>`<a href="#${h}"><b>${t}</b>${preK(k)?`<small>${PT[k][0]}</small>`:''}</a>`;e.id='askc';e.setAttribute('role','dialog');e.setAttribute('aria-labelledby','askcT');
+ e.innerHTML=`<div class="ac-h">${ic(preAny()?'gift':'user')}<b id="askcT">${askT()}</b><button type="button" data-a="askx" aria-label="Закрыть">${ic('x')}</button></div><div class="ac-b">${b('b','join-buyer','Я покупаю')}${b('s','join-seller','Я продаю')}</div>`;
+ e.addEventListener('click',x=>{if(x.target.closest('a'))RET=here()});document.body.append(e)}
+function askHide(){const e=$('#askc');if(!e||e.classList.contains('out'))return;e.classList.add('out');setTimeout(()=>e.remove(),calm.matches?0:180)}
+A.askx=askHide;addEventListener('hashchange',askHide);addEventListener('keydown',e=>e.key==='Escape'&&askHide());
+/* начал печатать или открыл чат - карточка уходит сама */
+addEventListener('focusin',e=>{if(e.target.matches?.('input,textarea,select'))askHide()});
 
 /* ===== Подсказки в поиске: товары и разделы сразу, пока человек печатает ===== */
 {const N=5,box=f=>{let b=$('.sug',f);if(!b){b=document.createElement('div');b.className='sug';b.id='sug-'+$('input',f).id;b.setAttribute('role','listbox');b.setAttribute('aria-label','Подсказки');b.hidden=true;f.append(b);b.addEventListener('pointerdown',e=>e.preventDefault());const i=$('input',f);i.autocomplete='off';i.setAttribute('role','combobox');i.setAttribute('aria-autocomplete','list');i.setAttribute('aria-controls',b.id);i.setAttribute('aria-expanded','false')}return b};
